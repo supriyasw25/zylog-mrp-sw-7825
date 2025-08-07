@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            white-space: pre-wrap;
+        }
+        input {
+            padding: 8px;
+            width: 60px;
+            margin-right: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Alarm API Test</h1>
+    
+    <div class="form-group">
+        <label for="alarmId">Alarm ID:</label>
+        <input type="number" id="alarmId" value="1">
+    </div>
+    
+    <button id="testButton">Test API Call</button>
+    <button id="clearButton">Clear Results</button>
+    
+    <div id="result">Results will appear here...</div>
+    
+    <script>
+        const testButton = document.getElementById('testButton');
+        const clearButton = document.getElementById('clearButton');
+        const resultDiv = document.getElementById('result');
+        const alarmIdInput = document.getElementById('alarmId');
+        
+        testButton.addEventListener('click', async () => {
+            const alarmId = alarmIdInput.value;
+            const apiUrl = `http://localhost:5285/api/Alarm/ShowAlarmMasterDetails/${alarmId}`;
+            
+            resultDiv.textContent = `Fetching from: ${apiUrl}...`;
+            
+            try {
+                const response = await fetch(apiUrl);
+                const statusText = `Status: ${response.status} ${response.statusText}`;
+                
+                if (!response.ok) {
+                    resultDiv.textContent = `Error: ${statusText}\n\nEndpoint: ${apiUrl}`;
+                    return;
+                }
+                
+                const data = await response.json();
+                resultDiv.textContent = `${statusText}\n\nEndpoint: ${apiUrl}\n\nResponse Data:\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}\n\nEndpoint: ${apiUrl}`;
+            }
+        });
+        
+        clearButton.addEventListener('click', () => {
+            resultDiv.textContent = 'Results will appear here...';
+        });
+    </script>
+</body>
+</html>

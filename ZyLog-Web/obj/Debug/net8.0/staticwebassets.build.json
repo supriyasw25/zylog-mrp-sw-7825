@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "M6Ns9NJEusUxjFmeDEXz+BEQFO+rka7gvolOypwm7bo=",
+  "Source": "ZyLog-Web",
+  "BasePath": "_content/ZyLog-Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

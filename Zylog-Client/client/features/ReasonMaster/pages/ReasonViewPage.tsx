@@ -1,0 +1,169 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useReasonById } from "../hooks/useReasonData";
+import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
+import { Edit as EditIcon, ArrowBack as ArrowBackIcon } from "@mui/icons-material";
+import { Button, CircularProgress } from "@mui/material";
+
+const ReasonViewPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
+  const { data: reason, loading, error } = useReasonById(id ? parseInt(id) : undefined);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      setSidebarOpen(true);
+    } else {
+      setSidebarOpen(false);
+    }
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="h-screen bg-zylog-background overflow-hidden">
+        <div className="fixed top-0 left-0 right-0 z-40">
+          <Header onOpenSidebar={() => setSidebarOpen(true)} />
+        </div>
+        <div className="flex h-screen pt-16">
+          <div className="fixed left-0 top-16 bottom-0 z-30">
+            <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+          </div>
+          <div className="flex-1 md:ml-64 overflow-y-auto">
+            <div className="p-6">
+              <div className="flex justify-center items-center h-[400px]">
+                <CircularProgress />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !reason) {
+    return (
+      <div className="h-screen bg-zylog-background overflow-hidden">
+        <div className="fixed top-0 left-0 right-0 z-40">
+          <Header onOpenSidebar={() => setSidebarOpen(true)} />
+        </div>
+        <div className="flex h-screen pt-16">
+          <div className="fixed left-0 top-16 bottom-0 z-30">
+            <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+          </div>
+          <div className="flex-1 md:ml-64 overflow-y-auto">
+            <div className="p-6">
+              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <p className="text-sm">
+                  {error || "Reason not found"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // InfoRow component removed as it's no longer needed with the new UI structure
+
+  return (
+    <div className="h-screen bg-zylog-background overflow-hidden">
+      <div className="fixed top-0 left-0 right-0 z-40">
+        <Header onOpenSidebar={() => setSidebarOpen(true)} />
+      </div>
+      <div className="flex h-screen pt-16">
+        <div className="fixed left-0 top-16 bottom-0 z-30">
+          <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        </div>
+        <div className="flex-1 md:ml-64 overflow-y-auto">
+          <div className="p-4 flex flex-col items-center min-h-[calc(100vh-4rem)]">
+            <div className="w-full max-w-6xl mb-4 text-sm font-poppins">
+              <span className="text-zylog-secondary">Masters / Reason Master / </span>
+              <span className="text-zylog-primary font-semibold">View Reason</span>
+            </div>
+
+            <div className="w-full max-w-6xl mb-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-bold text-zylog-primary mb-1 font-poppins">
+                    Reason Details
+                  </h1>
+                  <p className="text-base sm:text-lg text-zylog-secondary font-poppins">
+                    View reason information
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outlined"
+                    startIcon={<ArrowBackIcon />}
+                    onClick={() => navigate("/reasons")}
+                    sx={{ borderColor: '#999994', color: '#999994' }}
+                  >
+                    Back to List
+                  </Button>
+                  <Button
+                    variant="contained"
+                    startIcon={<EditIcon />}
+                    onClick={() => navigate(`/reasons/edit/${reason.reasonId}`)}
+                    sx={{ backgroundColor: '#003E71', '&:hover': { backgroundColor: '#002b50' } }}
+                  >
+                    Edit Reason
+                  </Button>
+                </div>
+              </div>
+              <div className="w-full h-px bg-zylog-secondary/40 rounded mt-2" />
+            </div>
+
+            <div className="w-full max-w-6xl">
+              <div className="bg-white rounded-lg border border-zylog-secondary shadow-sm">
+                {/* Status Banner */}
+                <div className={`flex items-center justify-between px-6 py-4 ${reason.isActive ? 'bg-[#E8F5E9]' : 'bg-[#FAFAFA]'} rounded-t-lg`}>
+                  <div className="flex items-center gap-2">
+                    <div className={`w-2 h-2 rounded-full ${reason.isActive ? 'bg-[#2E7D32]' : 'bg-[#616161]'}`} />
+                    <span className={`text-sm font-medium ${reason.isActive ? 'text-[#2E7D32]' : 'text-[#616161]'}`}>
+                      {reason.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </div>
+                  <span className="text-sm text-gray-600">Status</span>
+                </div>
+
+                {/* Content */}
+                <div className="p-6">
+                  {/* Basic Information */}
+                  <div className="mb-8">
+                    <h3 className="text-lg font-semibold text-[#101828] mb-4">Basic Information</h3>
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                      <div className="col-span-2 md:col-span-1">
+                        <span className="text-sm text-[#475467] block mb-0.5">Reason ID</span>
+                        <span className="text-sm text-[#101828] font-medium">{reason.reasonId || "-"}</span>
+                      </div>
+                      <div className="col-span-2 md:col-span-1">
+                        <span className="text-sm text-[#475467] block mb-0.5">Reason Name</span>
+                        <span className="text-sm text-[#101828] font-medium">{reason.reasonName || "-"}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#101828] mb-4">Description</h3>
+                    <div className="bg-[#F9FAFB] rounded-lg p-4">
+                      <span className="text-sm text-[#475467] block mb-2">Reason Description</span>
+                      <span className="text-sm text-[#101828]">
+                        {reason.reasonDescription || "No description provided"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ReasonViewPage;

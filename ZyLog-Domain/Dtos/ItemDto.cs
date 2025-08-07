@@ -1,0 +1,76 @@
+namespace Zylog_Domain.Dtos
+{
+    public class ItemDto
+    {
+        public int ItemId { get; set; }
+        public int? CompanyId { get; set; }
+        public string ItemNo { get; set; }
+        public string ItemDescription { get; set; }
+        public string ForeignName { get; set; }
+        public int ItemGroup { get; set; }
+        public string ItemGrpName { get; set; }
+        public string TaxLiable { get; set; }
+        public string PurchasingItem { get; set; }
+        public string SalesItem { get; set; }
+        public string InventoryItem { get; set; }
+        public string DefaultWarehouse { get; set; }
+        public string PurchasingUoM { get; set; }
+        public int ItemsperPurchasingUnit { get; set; }
+        public int MinimumInventoryLevel { get; set; }
+        public int MaximumInventoryLevel { get; set; }
+        public string SalesUoM { get; set; }
+        public string NoofItemsperSalesUnit { get; set; }
+        public string ValuationMethod { get; set; }
+        public string ManageBatchNo { get; set; }
+        public string Active { get; set; }
+        public DateTime ActiveFrom { get; set; }
+        public DateTime ActiveTo { get; set; }
+        public string Inactive { get; set; }
+        public DateTime InactiveFrom { get; set; }
+        public DateTime InactiveTo { get; set; }
+        public string ItemType { get; set; }
+        public string IssueMethod { get; set; }
+        public string InventoryUoM { get; set; }
+        public string PlanningMethod { get; set; }
+        public string ProcurementMethod { get; set; }
+        public string OrderInterval { get; set; }
+        public int OrderMultiple { get; set; }
+        public int MinimumOrderQuantity { get; set; }
+        public DateTime LeadTime { get; set; }
+        public int ChapterID { get; set; }
+        public string HSNCode { get; set; }
+        public string SUBGROUP { get; set; }
+        public string SubgrpName { get; set; }
+        public decimal UoMFactorinKgs { get; set; }
+        public int UoMFactorinSqMeter { get; set; }
+        public string LENGTH { get; set; }
+        public string WIDTH { get; set; }
+        public decimal THICKNESS { get; set; }
+        public string InCmgQC { get; set; }
+        public string InProcessQC { get; set; }
+        public string OutgngQC { get; set; }
+        public string GenericName { get; set; }
+        public int SampleSize { get; set; }
+        public string SCRAPITEM { get; set; }
+        public int QAStatus { get; set; }
+        public decimal DENSITY { get; set; }
+        public string TEXTURE { get; set; }
+        public string? CompanyName { get; set; }
+        public bool IsActive { get; set; }
+    }
+    public class ItemDropdownDto
+    {
+        public int ItemId { get; set; }
+        public string ItemNo { get; set; }
+    }
+
+    public class BatchResponseDto
+    {
+        public int Status { get; set; }
+        public string Message { get; set; }
+        public string BatchNumber { get; set; }
+        public int? SuccessCount { get; set; }
+        public int? FailedCount { get; set; }
+        public object FailedRecords { get; set; }
+    }
+}

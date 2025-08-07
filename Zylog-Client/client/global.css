@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Zylog Manufacturing Dashboard Design System
+   * Custom properties for the manufacturing dashboard theme
+   */
+  :root {
+    /* Zylog Design System Colors */
+    --zylog-white: #ffffff;
+    --zylog-primary: #003e71;
+    --zylog-background: #fafafa;
+    --zylog-secondary: #999994;
+    --zylog-red: #e84949;
+    --zylog-header-bg: #1d2835;
+    --zylog-text-white: #ffffff;
+
+    /* Dashboard Background Gradients */
+    --dashboard-bg-gradient: linear-gradient(
+      135deg,
+      #1e3c72 0%,
+      #2a5298 50%,
+      #1e3c72 100%
+    );
+    --card-gradient: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    --chart-gradient: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+    --machine-gradient: linear-gradient(135deg, #003e71 0%, #0066cc 100%);
+
+    /* Status Colors */
+    --status-running: #10b981;
+    --status-idle: #f59e0b;
+    --status-maintenance: #3b82f6;
+    --status-error: #ef4444;
+
+    /* Performance Colors */
+    --performance-excellent: #10b981;
+    --performance-good: #84cc16;
+    --performance-warning: #f59e0b;
+    --performance-poor: #ef4444;
+
+    /* Chart Colors */
+    --chart-primary: #003e71;
+    --chart-secondary: #0066cc;
+    --chart-accent-1: #10b981;
+    --chart-accent-2: #f59e0b;
+    --chart-accent-3: #ef4444;
+    --chart-accent-4: #8b5cf6;
+
+    /* Existing Tailwind theme variables (HSL format) */
+    --background: 0 0% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 211 100% 22%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 0 0% 60%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 73% 58%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 211 100% 22%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 211 100% 22%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode Zylog colors */
+    --zylog-background: #0f172a;
+    --zylog-header-bg: #1e293b;
+
+    /* Dark mode gradients */
+    --dashboard-bg-gradient: linear-gradient(
+      135deg,
+      #0f172a 0%,
+      #1e293b 50%,
+      #0f172a 100%
+    );
+    --card-gradient: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Dashboard specific utility classes */
+  .dashboard-bg {
+    background: var(--dashboard-bg-gradient);
+  }
+
+  .card-gradient {
+    background: var(--card-gradient);
+  }
+
+  .chart-gradient {
+    background: var(--chart-gradient);
+  }
+
+  .machine-gradient {
+    background: var(--machine-gradient);
+  }
+
+  /* Form validation styles */
+  .field-error {
+    @apply border-red-500 bg-red-50;
+  }
+
+  .field-error:focus {
+    @apply border-red-500 ring-2 ring-red-200;
+  }
+
+  .field-normal {
+    @apply border-zylog-secondary bg-white;
+  }
+
+  .field-normal:focus {
+    @apply border-zylog-primary ring-2 ring-blue-200;
+  }
+
+  /* Smooth scroll animation */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Status indicator classes */
+  .status-running {
+    background-color: var(--status-running);
+  }
+
+  .status-idle {
+    background-color: var(--status-idle);
+  }
+
+  .status-maintenance {
+    background-color: var(--status-maintenance);
+  }
+
+  .status-error {
+    background-color: var(--status-error);
+  }
+
+  /* Performance indicator classes */
+  .performance-excellent {
+    color: var(--performance-excellent);
+  }
+
+  .performance-good {
+    color: var(--performance-good);
+  }
+
+  .performance-warning {
+    color: var(--performance-warning);
+  }
+
+  .performance-poor {
+    color: var(--performance-poor);
+  }
+
+  /* Glass effect for modern UI */
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Smooth animations */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--zylog-primary);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--zylog-secondary);
+  }
+}
+
+@layer utilities {
+  /* 3D transform utilities for machine icons */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  /* Text shadow utilities */
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-md {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Box shadow utilities for depth */
+  .shadow-zylog {
+    box-shadow:
+      0 4px 6px -1px rgba(0, 62, 113, 0.1),
+      0 2px 4px -1px rgba(0, 62, 113, 0.06);
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Added custom CSS for input field height */
+ ::ng-deep .css-16wblaj-MuiInputBase-input-MuiOutlinedInput-input {
+    height: 0.4375em !important;
+  }
+}

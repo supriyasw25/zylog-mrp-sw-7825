@@ -1,0 +1,15 @@
+E:\Projects\Zylog-mrp\Zylog-Domain\bin\Debug\net8.0\Zylog-Domain.deps.json
+E:\Projects\Zylog-mrp\Zylog-Domain\bin\Debug\net8.0\Zylog-Domain.runtimeconfig.json
+E:\Projects\Zylog-mrp\Zylog-Domain\bin\Debug\net8.0\Zylog-Domain.dll
+E:\Projects\Zylog-mrp\Zylog-Domain\bin\Debug\net8.0\Zylog-Domain.pdb
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.csproj.AssemblyReference.cache
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.AssemblyInfoInputs.cache
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.AssemblyInfo.cs
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.csproj.CoreCompileInputs.cache
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.sourcelink.json
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.dll
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\refint\Zylog-Domain.dll
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.pdb
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\Zylog-Domain.genruntimeconfig.cache
+E:\Projects\Zylog-mrp\Zylog-Domain\obj\Debug\net8.0\ref\Zylog-Domain.dll
